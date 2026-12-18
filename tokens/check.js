@@ -31,15 +31,18 @@
       if (expiringParam) f.push(['ok', 'Token exchange with expiring set found.']);
       else f.push(['warn', 'Token exchange found, but no expiring=1. Without it you get a non-expiring token back.']);
     }
-    if (usesLib || rawOauth || exchange) {
+    if (rawOauth || exchange) {
       if (refresh) f.push(['ok', 'You reference a refresh token. Make sure you refresh before expires_in passes and store the new refresh token each time.']);
       else f.push(['warn', 'No refresh-token handling found in what you pasted. Expiring tokens need a refresh step and storage for the refresh token and both expiry times.']);
+    } else if (usesLib) {
+      f.push(['warn', 'Also check that your session storage keeps the refresh token and expiry times, and test a refresh after expires_in passes. Shopify\'s guide has the details.']);
     }
     if (otherStack && !usesLib && !rawOauth && !exchange) f.push(['warn', 'This looks like a Ruby, PHP, Python or .NET library. Check how it requests the offline token and add expiring=1 to that request, or upgrade to a version that supports it. Shopify\'s guide has the details.']);
     if (!f.length) f.push(['warn', 'No Shopify token code recognized. Paste the file where you request the access token (shopify.server.ts, an auth module, or your OAuth callback).']);
     var bad = f.some(function (x) { return x[0] === 'bad'; });
-    var head = bad ? 'Not ready: fix the red items before January 1.' : (f.some(function (x) { return x[0] === 'warn'; }) ? 'Mostly there: check the yellow items.' : 'Looks ready from what you pasted.');
-    out.appendChild(el('p', bad ? 'bad' : 'ok', head));
+    var none = f.length === 1 && /No Shopify token code recognized/.test(f[0][1]);
+    var head = none ? 'Nothing recognized yet.' : (bad ? 'Not ready: fix the red items before January 1.' : (f.some(function (x) { return x[0] === 'warn'; }) ? 'Mostly there: check the yellow items.' : 'Looks ready from what you pasted.'));
+    out.appendChild(el('p', none ? 'warn' : (bad ? 'bad' : 'ok'), head));
     var ul = el('ul');
     f.forEach(function (x) { var li = el('li', x[0] === 'bad' ? 'bad' : (x[0] === 'warn' ? 'warn' : 'ok'), (x[0] === 'bad' ? 'Fix: ' : x[0] === 'warn' ? 'Check: ' : 'OK: ') + x[1]); ul.appendChild(li); });
     out.appendChild(ul);
