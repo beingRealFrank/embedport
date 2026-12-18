@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: https://embedport.goatcounter.com; connect-src https://embedport.goatcounter.com; base-uri 'none'; form-action 'none'">
+<title>Expiring offline access tokens: free readiness check (deadline January 1, 2027)</title>
+<meta name="description" content="Public Shopify apps must move to expiring offline access tokens before January 1, 2027. Paste your auth code and see what's missing. Runs in your browser.">
+<link rel="canonical" href="https://beingrealfrank.github.io/embedport/tokens/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="wrap top"><a class="brand" href="../">Embedport</a><nav><a href="../">Script tags</a><a href="../apps/">By app</a><a href="#check">Token check</a></nav></header>
+<main class="wrap">
+<section class="hero">
+<p class="eyebrow">Shopify deadline · <span id="days">14</span> days left</p>
+<h1>Public apps must move to expiring offline access tokens before January 1, 2027.</h1>
+<p class="lede">Shopify's changelog says public apps still using non-expiring offline tokens are delisted from the App Store and blocked from new installs on January 1, 2027. Merchants using them see warnings from January 15. On April 1, 2027, Admin API requests made with non-expiring offline tokens return HTTP 403.</p>
+<p><a class="btn" href="#check">Check your code free</a></p>
+</section>
+
+<h2>The dates</h2>
+<table class="res">
+<tr><th>Date</th><th>What happens</th></tr>
+<tr><td>April 1, 2026 (passed)</td><td>Public apps created on or after this date can't use non-expiring offline tokens.</td></tr>
+<tr><td>December 1, 2026 (passed)</td><td>New custom apps and merchant-created apps must use expiring tokens. Earlier ones can keep theirs.</td></tr>
+<tr><td><strong>January 1, 2027</strong></td><td>Public apps still on non-expiring tokens are delisted and blocked from new installs. Existing installs keep working.</td></tr>
+<tr><td>January 15, 2027</td><td>Merchants using non-compliant apps see warnings in the Shopify admin.</td></tr>
+<tr><td>April 1, 2027</td><td>Affected Admin API requests with non-expiring offline tokens return HTTP 403.</td></tr>
+</table>
+<p class="small">Source: <a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Shopify developer changelog, October 27, 2026</a> and the <a href="https://shopify.dev/docs/apps/build/authentication-authorization/migrate-to-expiring-offline-access-tokens">migration guide</a>. Custom apps and merchant-created apps are excluded from the January 1 deadline, as is the Payments Apps API.</p>
+
+<h2 id="check">Free readiness check</h2>
+<p>Paste the file where your app requests or exchanges its access token. That's often <code>shopify.server.ts</code>, an auth module, or your OAuth callback. You can paste several files one after another. It's a quick pattern check, not a guarantee.</p>
+<p class="small">It runs entirely in your browser. Nothing you paste is uploaded or sent anywhere. The page only counts visits and checks with GoatCounter (no cookies, no personal data).</p>
+<textarea id="src" rows="10" placeholder="Paste your auth code here" spellcheck="false"></textarea>
+<p><button class="btn" id="run" type="button">Check my code</button></p>
+<div id="out" aria-live="polite"></div>
+
+<h2>What Shopify says to do</h2>
+<ol>
+<li><strong>Migrate gradually:</strong> ask for expiring tokens on every new token request. With the app template packages (<code>@shopify/shopify-app-remix</code> or <code>@shopify/shopify-app-react-router</code>) add <code>future: { expiringOfflineAccessTokens: true }</code> to <code>shopifyApp()</code> and run <code>shopify app deploy</code>. With direct requests, add <code>expiring=1</code> to the <code>/admin/oauth/access_token</code> request. Each store moves over the next time the app gets a token for it.</li>
+<li><strong>Migrate everything at once:</strong> exchange each stored non-expiring token through token exchange with <code>expiring=1</code>. This permanently invalidates the old token, and a lost response can be recovered by repeating the request within seven days.</li>
+<li><strong>Handle refresh:</strong> the response includes <code>expires_in</code> and <code>refresh_token_expires_in</code>. Refresh before <code>expires_in</code> seconds pass, and store the new refresh token you get back. If a refresh token is expired, replaced or invalid, Shopify returns 401 and the merchant has to reopen the app.</li>
+<li><strong>Verify:</strong> in the Dev Dashboard logs, filter for requests with token type "Offline, non-expiring". Shopify recommends checking seven-day ranges because logs keep 30 days.</li>
+</ol>
+<p class="small">All of this is from the <a href="https://shopify.dev/docs/apps/build/authentication-authorization/migrate-to-expiring-offline-access-tokens">migration guide</a>. Check it for the current details before you change production code.</p>
+
+<div class="card feature"><h3>Stuck on the migration?</h3><p>This page is free. If you want a second pair of eyes on a specific app's token handling, <a href="../#order">ask here</a>.</p></div>
+</main>
+<footer class="wrap foot"><p>Embedport · 147 W Orvilla Rd, Hatfield, PA 19440, USA · <a href="../terms.html">Terms</a> · Not affiliated with Shopify Inc.</p></footer>
+<script src="check.js"></script>
+<script data-goatcounter="https://embedport.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
