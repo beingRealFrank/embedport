@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: https://embedport.goatcounter.com; connect-src https://embedport.goatcounter.com; base-uri 'none'; form-action 'none'">
+<title>Shopify script tags stop March 1, 2027: what breaks and what to do</title><meta name="description" content="What stops working when Shopify ends script tags on March 1, 2027, and the four steps to take now."><link rel="canonical" href="https://beingrealfrank.github.io/embedport/guides/march-1-2027-script-tags-what-breaks.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"></head><body>
+<header class="wrap top"><a class="brand" href="../">Embedport</a><nav><a href="../#check">Free check</a><a href="../apps/">By app</a><a href="../#prices">Prices</a></nav></header><main class="wrap"><h1>Shopify script tags stop on March 1, 2027: what breaks and what to do</h1>
+<p class="lede">On <strong>March 1, 2027</strong> Shopify stops injecting script tags into storefront pages. Apps haven't been able to create or update them since <strong>October 1, 2026</strong>, and that applies to every API version, so pinning an old one doesn't help.</p>
+<h2>What breaks</h2>
+<p>Whatever an app adds to your storefront through a script tag stops: popups, widgets, review stars, announcement bars, tracking and affiliate pixels. The page itself keeps working, which is why this is easy to miss. The app dashboard may still look fine while the storefront part is gone.</p>
+<h2>What to do, in order</h2>
+<ol>
+<li><strong>List what you have.</strong> <a href="https://beingrealfrank.github.io/embedport/guides/check-which-apps-use-script-tags.html">Check which apps use script tags</a> (free, two minutes).</li>
+<li><strong>Ask each vendor</strong> whether they ship an app embed or a web pixel to replace the script tag, and how to switch it on.</li>
+<li><strong>Switch the embed on</strong> in your theme editor (App embeds). Activation is per theme, so if you publish a different theme later, check again.</li>
+<li><strong>Confirm it loads once</strong>, then ask the vendor to remove the old script tag. Shopify's advice is not to delete one before its replacement is confirmed running.</li>
+</ol>
+<h2>If an app was built just for your store</h2>
+<p>Apps created inside a store's admin can't use theme app extensions or web pixels. Shopify's guide says the options are to move the script into your theme, or to have the developer build a replacement.</p>
+<h2>Questions</h2>
+<details><summary>Is the date certain?</summary><p>March 1, 2027 is the date in Shopify's developer changelog and its storefront script tag guide.</p></details>
+<details><summary>Do I have to delete the old script tags afterwards?</summary><p>No. After March 1, 2027 leftover script tag records have no effect.</p></details>
+<details><summary>What about the checkout and Order status pages?</summary><p>Those were earlier: script tags stopped there for Plus stores on August 28, 2025, and for all other stores on August 26, 2026.</p></details>
+<p class="small">Sources: Shopify's <a href="https://shopify.dev/changelog/posts/online-store-script-tags-deprecation">changelog</a> and <a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/storefront">storefront script tag guide</a>.</p>
+<div class="card feature"><h3>Want this checked on your store?</h3><p>Paste your homepage source into the <a href="https://beingrealfrank.github.io/embedport/#check">free checker</a> (runs in your browser, uploads nothing). For a fixed-price audit ($149) or migration ($490), <a href="https://beingrealfrank.github.io/embedport/#order">see how to order</a>.</p></div></main><footer class="wrap foot"><p>Embedport · 147 W Orvilla Rd, Hatfield, PA 19440, USA · <a href="../terms.html">Terms</a> · Not affiliated with Shopify Inc. or the vendors named.</p><p class="small">Facts: Shopify's <a href="https://shopify.dev/changelog/posts/online-store-script-tags-deprecation">changelog</a> and <a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/storefront">storefront guide</a>; our scan of 258 Shopify storefront homepages on November 15-17, 2026.</p></footer><script data-goatcounter="https://embedport.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
