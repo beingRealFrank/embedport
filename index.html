@@ -85,6 +85,12 @@
   <p>Email <a id="mail" href="mailto:frankjgilroy@gmail.com?subject=Embedport%20order">frankjgilroy@gmail.com</a> with your store URL and the package you want. If you ran the free check, the <em>Copy summary</em> button gives you text to paste in. We reply within one business day with a confirmation and a payment link.</p>
 </section>
 
+<section class="wrap" id="tokens">
+  <h2>Also due January 1: expiring offline access tokens (public apps)</h2>
+  <p>If you build or maintain a <strong>public</strong> Shopify app, a second deadline lands before script tags stop. According to <a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Shopify's changelog</a>, public apps still using non-expiring offline access tokens are delisted from the App Store and blocked from new installs on <strong>January 1, 2027</strong>. Merchants using non-compliant apps see warnings from January 15, and affected Admin API requests with non-expiring tokens return HTTP 403 from April 1, 2027. Custom apps and merchant-created apps are excluded from that deadline.</p>
+  <p><a class="btn ghost" href="tokens/">Free token readiness check</a> Paste your auth code and see what's missing. It runs in your browser and uploads nothing.</p>
+</section>
+
 <section class="wrap" id="faq">
   <h2>FAQ</h2>
   <details><summary>What exactly changes on March 1, 2027?</summary><p>Shopify stops injecting script tags into storefront pages, so anything that depends on them stops working for your store. Since October 1, 2026, apps can't create or update script tags. They can still list and delete them. Sources: <a href="https://shopify.dev/changelog/posts/online-store-script-tags-deprecation">Shopify developer changelog</a>, <a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/storefront">Storefront script tags guide</a>.</p></details>

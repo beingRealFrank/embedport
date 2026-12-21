@@ -44,22 +44,22 @@ ANALYTICS_HINTS = re.compile(
 REPLACEMENTS = {
     "web_pixel": {
         "label": "Web pixel (app extension)",
-        "why": "The script only collects events or conversions; a web pixel runs in Shopify's sandbox and needs no theme activation.",
+        "why": "The script only collects events or conversions; a web pixel runs in Shopify's sandbox and needs no theme activation.",  # noqa: E501
         "doc": "https://shopify.dev/docs/apps/build/marketing-analytics/build-web-pixels",
     },
     "app_embed": {
         "label": "Theme app extension: app embed block",
-        "why": "The script renders or changes something on storefront pages; an app embed block loads it on vintage and Online Store 2.0 themes once the merchant switches it on in the theme editor.",
+        "why": "The script renders or changes something on storefront pages; an app embed block loads it on vintage and Online Store 2.0 themes once the merchant switches it on in the theme editor.",  # noqa: E501
         "doc": "https://shopify.dev/docs/apps/build/online-store/theme-app-extensions",
     },
     "app_embed_and_pixel": {
         "label": "App embed block + web pixel",
-        "why": "The script both renders UI and tracks events; split the UI into an app embed block and the tracking into a web pixel.",
+        "why": "The script both renders UI and tracks events; split the UI into an app embed block and the tracking into a web pixel.",  # noqa: E501
         "doc": "https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/storefront",
     },
     "customer_account_ui": {
         "label": "Customer account UI extension (Order status page)",
-        "why": "Order status page script tags follow the earlier schedule; the replacement is a customer account UI extension.",
+        "why": "Order status page script tags follow the earlier schedule; the replacement is a customer account UI extension.",  # noqa: E501
         "doc": "https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation",
     },
     "theme_code": {
@@ -168,7 +168,7 @@ def analyse(srcs: list[str], scopes: dict[str, str] | None = None) -> list[dict]
             "vendor_ships_embed": bool(sig.get("embed_shipped")),
         })
         if sig.get("embed_shipped"):
-            rows[-1]["replacement_label"] = "Vendor already ships an app embed: switch it on in the theme editor, confirm it loads once, then remove the old script tag"
+            rows[-1]["replacement_label"] = "Vendor already ships an app embed: switch it on in the theme editor, confirm it loads once, then remove the old script tag"  # noqa: E501
     return rows
 
 
@@ -278,7 +278,7 @@ def main(argv: list[str] | None = None) -> int:
                 failed = True
                 hint = ""
                 if isinstance(e, urllib.error.HTTPError) and e.code in (403, 429, 430):
-                    hint = " (the store blocked the request; open it in a browser, save the page source, and run: scan page.html)"
+                    hint = " (the store blocked the request; open it in a browser, save the page source, and run: scan page.html)"  # noqa: E501
                 reports.append({"target": t, "error": str(e) + hint})
     else:
         token = os.environ.get(args.token_env)
